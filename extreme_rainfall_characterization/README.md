@@ -347,4 +347,138 @@ pip install numpy pandas scipy matplotlib
 
 1. Compare station rankings.
 2. Identify convergence between methods.
-3. Flag
+3. Flag disagreements.
+4. Investigate discrepant stations.
+
+### Outputs
+
+- Agreement statistics
+- Validated hotspot rankings
+- Discrepant station reports
+
+---
+
+# Input Data Requirements
+
+## Required Inputs
+
+### Rainfall Time Series
+
+CSV format:
+
+```text
+Date,Station_A,Station_B,Station_C
+1981-01-01,0.0,2.1,0.0
+1981-01-02,5.4,0.0,3.5
+...
+```
+
+Requirements:
+
+- Daily temporal resolution
+- Date format: YYYY-MM-DD
+- Rainfall units: mm/day
+
+### Station Metadata
+
+```text
+Station_Name
+Latitude
+Longitude
+```
+
+### Satellite Validation Data
+
+Date-indexed gridded rainfall extracted at station locations.
+
+---
+
+# Data Preprocessing Requirements
+
+Before analysis:
+
+1. Check for missing values.
+2. Fill gaps or explicitly flag missing values.
+3. Remove duplicate dates.
+4. Ensure chronological ordering.
+5. Remove invalid rainfall values.
+6. Exclude incomplete calendar years from annual-maximum analyses.
+
+### Important
+
+Missing days should **not** be treated as:
+
+```text
+0 mm rainfall
+```
+
+Doing so will bias ETCCDI calculations and annual maximum series.
+
+---
+
+# Metric Outputs
+
+## Output Summary
+
+The tool produces:
+
+1. ETCCDI-based hotspot rankings.
+2. L-moment-based hotspot rankings.
+3. Mann-Kendall trend results.
+4. Sen’s slope estimates.
+5. L-moment ratio diagrams.
+6. Distribution goodness-of-fit assessments.
+7. Regional homogeneity diagnostics.
+8. Station discordancy diagnostics.
+9. Spatial rainfall hotspot maps.
+
+In the White Volta Basin application, both approaches independently identified:
+
+- Talensi
+- Bawku West
+
+as the most highly exposed districts, providing strong validation of hotspot identification.
+
+---
+
+## Example Outputs
+
+### Tables
+
+- Station hotspot rankings
+- Trend statistics
+- Distribution fit diagnostics
+
+### Figures
+
+- ETCCDI hotspot rankings
+- L-moment ratio diagram
+- Mann-Kendall trend plots
+- Goodness-of-fit comparisons
+
+### Spatial Products
+
+- IDW-interpolated hotspot map
+- Rainfall hazard maps
+- Hotspot intensity maps
+
+---
+
+# Acknowledgements
+
+This work was conducted under the **PALM-TREEs (Pan-African and Transdisciplinary Lens on the Margins: Tackling the Risks of Extreme Events)** project.
+
+The author acknowledges:
+
+- Ghana Meteorological Agency (GMet) for rainfall station data.
+- Prof. Thompson Annor (KNUST) for supervision and scientific guidance.
+
+---
+
+# References
+
+1. Hosking, J. R. M. (1990). *L-moments: Analysis and estimation of distributions using linear combinations of order statistics*. Journal of the Royal Statistical Society: Series B, 52(1), 105–124.
+
+2. Hosking, J. R. M., & Wallis, J. R. (1997). *Regional Frequency Analysis: An Approach Based on L-Moments*. Cambridge University Press.
+
+3. Zhang, X., Alexander, L., Hegerl, G. C., Jones, P., Tank, A. K., Peterson, T. C., Trewin, B., & Zwiers, F. W. (2011). *Indices for monitoring changes in extremes based on daily temperature and precipitation data*. Wiley Interdisciplinary Reviews: Climate Change.
