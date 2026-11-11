@@ -93,7 +93,9 @@ Extract the zips and map each file to its date; check the variable name and unit
 ### Example:
 Figure 1 and Table 1 show the three metrics for the November–May seasons, 1995/96–2024/25.
 
-[placeholder for figure]
+![Figure 1. Compound heatwave–drought exposure in Mayo-Louti, November–May seasons 1995/96–2024/25 (AgERA5, 0.1° cells, regional thresholds): frequency (left), maximum duration (centre) and severity (right).](/images_for_READMEs/compound_heatwave_drought_exposure_figure1.png)
+
+Figure 1. Compound heatwave–drought exposure in Mayo-Louti, November–May seasons 1995/96–2024/25 (AgERA5, 0.1° cells, regional thresholds): frequency (left), maximum duration (centre) and severity (right).
 
 ### Table 1. Definition and range of the three metrics.
 
