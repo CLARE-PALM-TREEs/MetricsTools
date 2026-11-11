@@ -235,9 +235,12 @@ The DRI is categorised using tertile thresholds computed across all 10 districts
 | High | 70 – 100 | Districts with the highest compound drought risk; priority for integrated drought management, early warning, and livelihood support |
 
 
-[placeholder for figure 1]
+![Figure 1: Combined Physical Hazard Index for each seasonal window](/images_for_READMEs/WVB_IDRA_figure1.png)
+Figure 1: Combined Physical Hazard Index for each seasonal window
 
-[placeholder for figure 2]
+
+![Figure 2: Drought Risk maps for each seasonal window considering physical hazard and social vulnerability](/images_for_READMEs/WVB_IDRA_figure2.png)
+Figure 2: Drought Risk maps for each seasonal window considering physical hazard and social vulnerability
 
 ## Acknowledgements
 The tool was developed as part of research enabled through the PALM TREEs Project. The authors acknowledge the household respondents across the White Volta Basin whose lived experience of drought informed the social dimension of this analysis. 
