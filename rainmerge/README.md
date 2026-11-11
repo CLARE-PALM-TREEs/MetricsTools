@@ -53,7 +53,9 @@ A deliberate design decision was made to ingest raw, uncorrected satellite preci
 
 The pipeline ingests station precipitation data in the Climate Data Tool (CDT) CSV format (Figure 1), a standard adopted by many National Meteorological and Hydrological Services (NMHSs) across Africa and other data-sparse regions (Dinku et al., 2022). This design choice is deliberate: since CDT is already embedded in the operational workflows of most NMHSs, practitioners can leverage its built-in quality control environment — including homogeneity testing, missing data flagging, and station metadata management — before passing the output to this pipeline. 
 
-[placeholder for figure]
+![Figure 1: Station data format](/images_for_READMEs/rainmerge_figure1.png)
+
+Figure 1: Station data format
 
 Gridded satellite rainfall estimates are ingested in standard NetCDF3 or NetCDF4 format (.nc), the internationally recognised format for gridded climate and earth observation data. The pipeline has been tested with the IMERG-LR products which do not incorporate station bias adjustment. However, any NetCDF product conforming to the CF (Climate and Forecast) Metadata Conventions and containing lat, lon, time, and a precipitation variable is compatible with the pipeline. 
 
