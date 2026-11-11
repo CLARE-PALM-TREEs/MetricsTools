@@ -96,9 +96,10 @@ Two independently derived station/community rankings — one from ETCCDI composi
 
 ## Example Outputs
 
-[placeholder for figure]
+![Output : Final composite hotspot map (IDW-interpolated), White Volta Basin.](/images_for_READMEs/extreme_rainfall_characterization_figure1.png)
 
----
+Output : Final composite hotspot map (IDW-interpolated), White Volta Basin.
+
 
 # Acknowledgements
 
