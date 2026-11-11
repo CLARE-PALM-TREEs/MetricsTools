@@ -40,11 +40,18 @@ The computational framework of this index, detailed in Fig. 1, includes the foll
 
 4. Derive the MSDI from this joint cumulative probability using the standard normal distribution function.
 
-[placeholder for figure]
+![Figure 1: Schematic diagram illustrating the methodology of drought classification using the threshold-based approach defined by Carrão et al. (2013) and the Multivariate Standardised Drought Index (MSDI) formulated by Hao and AghaKouchak (2013)](/images_for_READMEs/multivariate_standardised_drought_index_figure1.png)
+
+Figure 1: Schematic diagram illustrating the methodology of drought classification using the threshold-based approach defined by Carrão et al. (2013) and the Multivariate Standardised Drought Index (MSDI) formulated by Hao and AghaKouchak (2013). 
+
+ 
+
 ## Metric/Tool Summary: what is output? 
 The MSDI time series at a given grid point shows a pattern close to that of SPI and SSI (see Fig. 2). Using the threshold defined by Carrao et al. (2013), the MSDI is used to perform drought classification at the monthly scale (see Fig. 1). The subsequent time series of severe to extreme dryness and wetness are constructed for each of our case study locations.
 
-[placeholder for figure]
+![Figure 2: Sample time series of the monthly SPI, SSMI, and MSDI for a grid cell in Central Africa.](/images_for_READMEs/multivariate_standardised_drought_index_figure2.png)
+
+Figure 2: Sample time series of the monthly SPI, SSMI, and MSDI for a grid cell in Central Africa.
 
 ## Acknowledgements 
 
