@@ -1,4 +1,4 @@
-# Extreme Rainfall Characterization using ETCCDI Indices with L-Moment Regional Frequency Analysis
+# Extreme Rainfall Characterization using ETCCDI Indices with L-Moment Regional Frequency Analysis (dual-method rainfall-hotspot identification framework)
 
 ## Author
 
@@ -15,470 +15,110 @@ PALM-TREEs Project (Supervised by Prof. Thompson Annor)
 
 ## What is this metric/tool useful for?
 
-This tool characterizes extreme rainfall behaviour at the community/station level and identifies locations within a river basin that are most exposed to compound rainfall extremes (severity, frequency, intensity, and duration). It produces a defensible, triangulated ranking of flood-hazard rainfall hotspots.
+This tool characterizes extreme rainfall behaviour at the community/station level and identifies which locations within a river basin are most exposed to compound rainfall extremes (severity, frequency, intensity, and duration), producing a defensible, triangulated ranking of flood-hazard rainfall hotspots. It is designed for data-sparse, monsoonal river basins where a single statistical approach might be an artifact of index choice or distributional assumptions - the tool's core value is using two independent statistical frameworks (ETCCDI indices and L-moment regional frequency analysis) to cross-validate the same hotspot ranking, rather than relying on either alone.
 
-The framework is designed for data-sparse, monsoonal river basins where dependence on a single statistical method may introduce bias. Its key strength is the use of two independent statistical approaches:
-
-1. ETCCDI extreme rainfall indices.
-2. L-moment regional frequency analysis.
-
-These methods are used to independently identify hotspots and cross-validate the resulting rankings.
-
----
 
 ## Which extreme(s) is it related to?
 
-- Extreme rainfall
-- Heavy rainfall
-- Very heavy daily rainfall
-- Precipitation extremes
-- Pluvial flood hazard
-- Riverine flood hazard
+Extreme/heavy/very-heavy daily rainfall (precipitation extremes) and, by downstream consequence, pluvial and riverine flood hazard. It is not a temperature-extremes or drought tool, though the same L-moment machinery could in principle be repointed at other skewed hydro-climatic variables.
 
-The tool is not designed for:
-- Temperature extremes
-- Heatwaves
-- Droughts
 
-Although the L-moment methodology can be adapted to other hydro-climatic variables.
-
----
 
 ## Is there a relevant publication for the metric?
 
-The methodology follows:
+The ETCCDI index framework follows Zhang et al. (2011) and the broader ETCCDI/CLIMDEX core indices definitions; The L-moment methodology follows Hosking (1990) and Hosking & Wallis (1997) for regional frequency analysis, discordancy, and heterogeneity testing. 
 
-- Zhang et al. (2011) and the ETCCDI/CLIMDEX framework for extreme rainfall indices.
-- Hosking (1990) for L-moments.
-- Hosking & Wallis (1997) for Regional Frequency Analysis (RFA), discordancy testing, and heterogeneity assessment.
 
----
 
 # Metric Overview
 
+The tool has two complementary halves that are run and cross-checked against each other. Half one computes five ETCCDI extreme-rainfall indices (R99p, R95p, R20, SDII, CWD) per station/community, normalizes and weights them into a composite Overall Weighted Score, and ranks locations to identify rainfall hotspots. Half two independently fits L-moment-based regional frequency distributions (GEV, GLO, GPD, PE3) to the same stations' annual-maximum rainfall, tests regional homogeneity and per-station discordancy, and separately ranks the same locations by L1 (magnitude), L2 (variability) and T3 (skewness toward extremes). Agreement between the two independently derived hotspot rankings is the tool's core validation logic. 
+
 ## What does the metric/tool do?
 
-The tool consists of two complementary and independent components:
+Concretely, the tool: (1) validates gridded/satellite rainfall against station gauges across five products and six intensity thresholds to select the most reliable rainfall input; (2) computes the five ETCCDI indices per station per year and runs Mann-Kendall trend/Sen's-slope analysis on each; (3) builds a normalized, weighted composite hotspot score per station and interpolates it spatially (IDW, validated against kriging via leave-one-out cross-validation); (4) independently computes L-moment ratios per station, tests candidate distributions via L-moment ratio diagrams and four goodness-of-fit statistics (RMSE, AIC, PPCC, KS), and selects the best-fitting regional distribution; (5) runs Hosking & Wallis discordancy/heterogeneity tests to confirm the region is statistically poolable; (6) cross-compares the ETCCDI-based and L-moment-based hotspot rankings for convergence. 
 
-### Component 1: ETCCDI-Based Hotspot Analysis
-
-Computes five ETCCDI extreme-rainfall indices:
-
-- R99p
-- R95p
-- R20
-- SDII
-- CWD
-
-The indices are normalized, weighted, combined into a composite score, and used to rank communities/stations according to rainfall hazard.
-
-### Component 2: L-Moment Regional Frequency Analysis
-
-Uses annual maximum rainfall data to:
-
-- Calculate L-moment statistics.
-- Assess regional homogeneity.
-- Evaluate station discordancy.
-- Fit regional frequency distributions.
-- Rank stations according to:
-  - L1 (mean magnitude)
-  - L2 (variability)
-  - T3 (skewness)
-
-Agreement between ETCCDI and L-moment rankings serves as a validation mechanism.
-
----
-
-## What does it do?
-
-The workflow:
-
-1. Validates gridded/satellite rainfall data against station observations.
-2. Calculates ETCCDI indices for each station and year.
-3. Performs Mann-Kendall trend analyses and Sen's slope estimation.
-4. Develops a normalized and weighted hotspot ranking.
-5. Creates spatial hotspot maps using interpolation.
-6. Computes station-level L-moments.
-7. Fits multiple candidate probability distributions.
-8. Tests regional homogeneity and station discordancy.
-9. Identifies the best-fitting regional distribution.
-10. Cross-compares ETCCDI and L-moment hotspot rankings.
-
----
 
 ## How has the metric/tool been used?
 
-A manuscript based on this methodology is currently under review in the journal **Advances in Meteorology (Wiley)**.
+A Manuscript on this metric is under review in the Wiley Advances in Meteorology Journal 
 
----
 
-## Responsible Use Guidance
+## How to use the metric code/tool responsibly? Guidance on situations for which it is appropriate to use 
 
-The framework should only be applied when:
+Responsible use requires: (a) a minimum of roughly 20–30 years of daily rainfall records per station (shorter records inflate L-moment/ETCCDI sampling uncertainty); (b) checking the Hosking & Wallis heterogeneity statistic (H1) before pooling stations regionally — do not proceed with regional frequency analysis if H1 exceeds 1; (c) treating any station flagged discordant (D > 3) as a candidate for exclusion or separate investigation, not silent inclusion; (d) recognizing the stationarity assumption — this framework assumes the statistical behaviour of extremes is time-invariant, so it is not appropriate, without modification, for strongly non-stationary climate-change contexts where a time-varying/covariate GEV formulation would be more defensible; and (e) validating any gridded/satellite rainfall product against local gauges before use, since satellite products in this application showed systematic underestimation of extreme rainfall peaks specifically — performance at low-to-moderate rainfall does not guarantee performance at the extremes that matter for flood hazard.
 
-### Data Requirements
-
-- At least 20–30 years of daily rainfall observations are available per station.
-
-### Regional Frequency Analysis Requirements
-
-- Hosking & Wallis Heterogeneity Statistic (H1) should be assessed.
-- Regional pooling should not proceed if:
-
-```text
-H1 > 1
-```
-
-### Discordancy Requirements
-
-Stations with:
-
-```text
-D > 3
-```
-
-should be investigated separately or excluded from regional analysis.
-
-### Stationarity Assumption
-
-The framework assumes stationary extreme-rainfall behaviour.
-
-It is therefore not ideal for:
-
-- Rapidly changing climates
-- Strongly non-stationary environments
-
-without implementation of non-stationary GEV approaches.
-
-### Rainfall Product Validation
-
-Satellite or gridded rainfall products should always be validated against local gauges before application.
-
----
 
 # Step-by-Step Method
 
 ## Programming Language
-
-### Core Analysis
-
-- Python
-
-### Spatial Analysis
-
-- ArcGIS
-
-### Primary Python Libraries
-
-- numpy
-- pandas
-- scipy.stats
-- matplotlib
-- Custom L-moments implementation
+Python (primary analysis, indices computation, L-moment fitting, trend analysis) with ArcGIS used separately for spatial interpolation (IDW) and hotspot map production. Key Python libraries: numpy, pandas, scipy.stats (distribution fitting), and a custom L-moments implementation following Hosking (1990). 
 
 ---
 
-## Installation and Setup
+## Step-by-step method of how to install, setup and run the tool / metric. System requirements (e.g. laptop capacity, cloud-based processing)?
 
-### System Requirements
-
-- Python 3.9+
-- Standard laptop or workstation
-- No GPU required
-- No cloud computing required
-
-### Required Python Packages
-
-```bash
-pip install numpy pandas scipy matplotlib
-```
-
-### Setup Procedure
-
-1. Install Python dependencies.
-2. Place daily rainfall CSV files into the input directory.
-3. Run ETCCDI index computation.
-4. Run trend analysis.
-5. Run L-moment analysis.
-6. Export hotspot rankings.
-7. Perform spatial interpolation and mapping using ArcGIS or Python GIS tools.
-8. Compare ETCCDI and L-moment hotspot rankings.
+(1) Standard scientific Python environment (Python 3.9+, numpy, pandas, scipy, matplotlib); no GPU or cloud compute required — a standard laptop is sufficient given station-count data volumes (tens of stations × tens of years of daily values, not gridded/raster-scale computation). (2) Install dependencies via pip (numpy, pandas, scipy, matplotlib). (3) Place daily rainfall CSVs (one column per station, date-indexed) in the working input directory. (4) Run the ETCCDI index-computation script to produce per-station index values and Mann-Kendall trend statistics. (5) Run the L-moment script to compute L1/L2/T3/T4 per station, generate the L-moment ratio diagram, and run discordancy/heterogeneity tests. (6) Export both sets of rankings and cross-compare, or hand off the ETCCDI composite scores to ArcGIS (or a Python GIS library such as geopandas) for IDW spatial interpolation and hotspot mapping.
 
 ---
 
-# Script-by-Script Workflow
+# Step-by-step method of what the code does (for each script)
 
-## Script 1: Rainfall Data Validation
+Script 1 (data validation): reads daily station and satellite rainfall, spatially collocates them, and computes continuous (correlation, bias, PBIAS, RMSE) and categorical (POD, FAR, CSI) skill metrics across six intensity thresholds (1, 5, 10, 15, 20, 50 mm) to select the most reliable rainfall product.
 
-### Inputs
+Script 2 (ETCCDI indices): computes R99p, R95p, R20, SDII, and CWD per station per year from validated daily rainfall, then runs Mann-Kendall trend tests and Sen's slope on each index's time series.
 
-- Daily gauge rainfall
-- Daily satellite/gridded rainfall
+Script 3 (composite hotspot score): min-max normalizes each index into a Mean-Based Weight, combines the four hazard dimensions (severity, intensity, frequency, duration) into an Overall Weighted Score per station using literature-based weights, and ranks stations.
 
-### Procedure
+Script 4 (L-moments): computes L1, L2, T3, T4 per station from annual-maximum rainfall, generates the L-moment ratio diagram against theoretical GEV/GLO/GPD/PE3 curves, runs the four goodness-of-fit statistics to select the best distribution, and runs the Hosking & Wallis discordancy and heterogeneity tests. 
 
-1. Read station rainfall observations.
-2. Read satellite rainfall estimates.
-3. Spatially collocate datasets.
-4. Calculate continuous skill metrics:
-   - Correlation
-   - Bias
-   - PBIAS
-   - RMSE
-5. Calculate categorical verification metrics:
-   - POD
-   - FAR
-   - CSI
-6. Evaluate six rainfall thresholds:
-   - 1 mm
-   - 5 mm
-   - 10 mm
-   - 15 mm
-   - 20 mm
-   - 50 mm
-7. Identify the best-performing rainfall product.
-
-### Outputs
-
-- Product performance scores
-- Best-performing rainfall dataset
-
----
-
-## Script 2: ETCCDI Extreme Rainfall Indices
-
-### Inputs
-
-- Validated daily rainfall data
-
-### Procedure
-
-1. Calculate annual:
-   - R99p
-   - R95p
-   - R20
-   - SDII
-   - CWD
-2. Generate annual index time series.
-3. Perform Mann-Kendall trend tests.
-4. Calculate Sen's slope.
-
-### Outputs
-
-- ETCCDI indices
-- Trend statistics
-- Sen's slope estimates
-
----
-
-## Script 3: Composite Hotspot Scoring
-
-### Inputs
-
-- ETCCDI indices
-
-### Procedure
-
-1. Apply min-max normalization.
-2. Compute Mean-Based Weights.
-3. Represent four hazard dimensions:
-   - Severity
-   - Intensity
-   - Frequency
-   - Duration
-4. Combine weighted indices into:
-   - Overall Weighted Score
-5. Rank all stations.
-
-### Outputs
-
-- Composite hotspot scores
-- Station rankings
-
----
-
-## Script 4: L-Moment Regional Frequency Analysis
-
-### Inputs
-
-- Annual maximum rainfall series
-
-### Procedure
-
-1. Compute:
-   - L1
-   - L2
-   - T3
-   - T4
-2. Generate L-moment ratio diagrams.
-3. Compare against:
-   - GEV
-   - GLO
-   - GPD
-   - PE3
-4. Evaluate candidate distributions using:
-   - RMSE
-   - AIC
-   - PPCC
-   - KS
-5. Identify best-fitting distribution.
-6. Run:
-   - Discordancy testing
-   - Heterogeneity testing
-
-### Outputs
-
-- L-moment statistics
-- Ratio diagrams
-- Distribution fit metrics
-- Discordancy results
-- Heterogeneity results
-
----
-
-## Script 5: Cross-Validation of Hotspots
-
-### Inputs
-
-- ETCCDI hotspot rankings
-- L-moment hotspot rankings
-
-### Procedure
-
-1. Compare station rankings.
-2. Identify convergence between methods.
-3. Flag disagreements.
-4. Investigate discrepant stations.
-
-### Outputs
-
-- Agreement statistics
-- Validated hotspot rankings
-- Discrepant station reports
+Script 5 (cross-validation): compares the ETCCDI-based and L-moment-based station rankings for convergence and flags any discrepant stations for closer inspection.
 
 ---
 
 # Input Data Requirements
 
-## Required Inputs
-
-### Rainfall Time Series
-
-CSV format:
-
-```text
-Date,Station_A,Station_B,Station_C
-1981-01-01,0.0,2.1,0.0
-1981-01-02,5.4,0.0,3.5
-...
-```
-
-Requirements:
-
-- Daily temporal resolution
-- Date format: YYYY-MM-DD
-- Rainfall units: mm/day
-
-### Station Metadata
-
-```text
-Station_Name
-Latitude
-Longitude
-```
-
-### Satellite Validation Data
-
-Date-indexed gridded rainfall extracted at station locations.
+Daily rainfall time series per station/community, in CSV format with a date column (YYYY-MM-DD) and one value column per station (mm/day). Station metadata (name, latitude, longitude) is required separately for the spatial interpolation step. For the satellite-validation step, gridded/satellite rainfall extracted at station coordinates in the same date-indexed format is also required. No minimum record length is hard-coded, but shorter series (well under ~20 years) should be treated cautiously given the L-moment and trend-test uncertainty this implies.
 
 ---
 
 # Data Preprocessing Requirements
 
-Before analysis:
-
-1. Check for missing values.
-2. Fill gaps or explicitly flag missing values.
-3. Remove duplicate dates.
-4. Ensure chronological ordering.
-5. Remove invalid rainfall values.
-6. Exclude incomplete calendar years from annual-maximum analyses.
-
-### Important
-
-Missing days should **not** be treated as:
-
-```text
-0 mm rainfall
-```
-
-Doing so will bias ETCCDI calculations and annual maximum series.
+Gap-filling or explicit missing-data flagging is required before index computation, since ETCCDI indices and annual-maximum series are sensitive to missing days being silently treated as zero rainfall. Daily series should be checked for duplicate dates, non-monotonic date ordering, and obviously erroneous values (e.g., negative rainfall) before computation. For the L-moment analysis specifically, only complete calendar years should contribute an annual-maximum value — partial years should be excluded rather than included with an artificially low annual maximum. 
 
 ---
 
 # Metric Outputs
 
-## Output Summary
-
-The tool produces:
-
-1. ETCCDI-based hotspot rankings.
-2. L-moment-based hotspot rankings.
-3. Mann-Kendall trend results.
-4. Sen’s slope estimates.
-5. L-moment ratio diagrams.
-6. Distribution goodness-of-fit assessments.
-7. Regional homogeneity diagnostics.
-8. Station discordancy diagnostics.
-9. Spatial rainfall hotspot maps.
-
-In the White Volta Basin application, both approaches independently identified:
-
-- Talensi
-- Bawku West
-
-as the most highly exposed districts, providing strong validation of hotspot identification.
+Two independently derived station/community rankings — one from ETCCDI composite hotspot scores, one from L-moment magnitude/variability/skewness rankings — plus the diagnostic outputs that justify each: an L-moment ratio diagram showing which theoretical distribution best fits the region, a multi-statistic goodness-of-fit comparison across candidate distributions, per-index Mann-Kendall trend results, and a final spatially-interpolated hotspot map. In the White Volta Basin application, the two independent rankings converged on the same two districts (Talensi and Bawku West) as the most exposed, which is the tool's key validation output.
 
 ---
 
 ## Example Outputs
 
-### Tables
-
-- Station hotspot rankings
-- Trend statistics
-- Distribution fit diagnostics
-
-### Figures
-
-- ETCCDI hotspot rankings
-- L-moment ratio diagram
-- Mann-Kendall trend plots
-- Goodness-of-fit comparisons
-
-### Spatial Products
-
-- IDW-interpolated hotspot map
-- Rainfall hazard maps
-- Hotspot intensity maps
+[placeholder for figure]
 
 ---
 
 # Acknowledgements
 
-This work was conducted under the **PALM-TREEs (Pan-African and Transdisciplinary Lens on the Margins: Tackling the Risks of Extreme Events)** project.
-
-The author acknowledges:
-
-- Ghana Meteorological Agency (GMet) for rainfall station data.
-- Prof. Thompson Annor (KNUST) for supervision and scientific guidance.
+This work was conducted under the PALM-TREEs (Pan-African and Transdisciplinary Lens on the Margins: Tackling the Risks of Extreme Events) project. The author thanks the Ghana Meteorological Agency (GMet) for station rainfall data access, and Prof. Thompson Annor (KNUST) for supervision of the underlying PhD research. 
 
 ---
 
 # References
 
-1. Hosking, J. R. M. (1990). *L-moments: Analysis and estimation of distributions using linear combinations of order statistics*. Journal of the Royal Statistical Society: Series B, 52(1), 105–124.
+Hosking, J. R. M. (1990). L-moments: Analysis and estimation of distributions using linear combinations of order statistics. Journal of the Royal Statistical Society: Series B, 52(1), 105–124. 
+ 
 
-2. Hosking, J. R. M., & Wallis, J. R. (1997). *Regional Frequency Analysis: An Approach Based on L-Moments*. Cambridge University Press.
+Hosking, J. R. M., & Wallis, J. R. (1997). Regional Frequency Analysis: An Approach Based on L-Moments. Cambridge University Press. 
+ 
 
-3. Zhang, X., Alexander, L., Hegerl, G. C., Jones, P., Tank, A. K., Peterson, T. C., Trewin, B., & Zwiers, F. W. (2011). *Indices for monitoring changes in extremes based on daily temperature and precipitation data*. Wiley Interdisciplinary Reviews: Climate Change.
+Zhang, X., Alexander, L., Hegerl, G. C., Jones, P., Tank, A. K., Peterson, T. C., Trewin, B., & Zwiers, F. W. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. WIREs Climate Change, 2(6), 851–870. 
+ 
+
+Funk, C., et al. (2015). The climate hazards infrared precipitation with stations (CHIRPS). Scientific Data, 2, 150066. 
+ 
+
+Maidment, R. I., et al. (2017). Data descriptor: TAMSAT daily rainfall estimates. Scientific Data, 4, 170063. 
+ 
