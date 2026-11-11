@@ -180,8 +180,9 @@ The outputs of the EHI PALM-TREEs workflow are gridded fields of the Extended He
 
 The outputs of the new heatindex package (Lu & Romps code implementation) are numerical values of the heat index (apparent temperature) corresponding to the input air temperature and relative humidity. For individual inputs, the function returns a scalar heat-index value in Kelvin, representing the temperature that would produce the same physiological heat stress under standard conditions. When applied to arrays, the function produces vectorised outputs (NumPy arrays) with the same shape as the input data, enabling efficient calculation across large datasets.  
 
-[placeholder for figure]
+![The spatial distribution of average daily maximum EHI and the associated risk region](/images_for_READMEs/extended_heat_index_figure1.png)
 
+The spatial distribution of average daily maximum EHI and the associated risk region
 
 ## Acknowledgements 
 We acknowledge Yi‑Chuan Lu and David M. Romps for the development of the Extended Heat Index and its underlying thermophysiological framework. This work also benefited from the use of publicly available code and data resources.  
