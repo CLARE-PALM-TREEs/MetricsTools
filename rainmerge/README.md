@@ -40,7 +40,8 @@ The pipeline is designed with computational flexibility as a core principle, sca
 
 The pipeline is organised as a sequence of four modular, independently executable scripts, each corresponding to a distinct methodological stage including data preprocessing, feature engineering/tuning, rainfall merging and analysis of feature attribution. Scripts are invoked individually to generate data for the next stage. Figure 1 present the framework.
 
-![Figure 1: Conceptual framework for merging satellite estimates with station records. Each stage generates data required for the next stage.](../images_for_READMEs/rain_merge_figure2.jpg)
+![Figure 1: Conceptual framework.](../images_for_READMEs/rain_merge_figure2.jpg)
+*Figure 1: Conceptual framework for merging satellite estimates with station records. Each stage generates data required for the next stage.*
 
 ### Inputs required and in what format 
 
@@ -52,7 +53,7 @@ The pipeline ingests station precipitation data in the Climate Data Tool (CDT) C
 
 ![Figure 2: Station data format](/images_for_READMEs/rainmerge_figure1.png)
 
-Figure 2: Station data format
+*Figure 2: Sample station data format from the Climate Data Tool (CDT) software. The tool ingests this format and converts to long series format.*
 
 Gridded satellite rainfall estimates are ingested in standard NetCDF3 or NetCDF4 format (.nc), the internationally recognised format for gridded climate and earth observation data. The pipeline has been tested with the IMERG-LR products which do not incorporate station bias adjustment. However, any NetCDF product conforming to the CF (Climate and Forecast) Metadata Conventions and containing lat, lon, time, and a precipitation variable is compatible with the pipeline. 
 
