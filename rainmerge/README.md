@@ -40,7 +40,7 @@ The pipeline is designed with computational flexibility as a core principle, sca
 
 The pipeline is organised as a sequence of four modular, independently executable scripts, each corresponding to a distinct methodological stage including data preprocessing, feature engineering/tuning, rainfall merging and analysis of feature attribution. Scripts are invoked individually to generate data for the next stage. Figure 1 present the framework.
 
-![Figure 1: Conceptual framework for merging satellite estimates with station records. Each stage generates data required for the next stage.](../images_for_READMEs/rain_merge_figure1.jpg)
+![Figure 1: Conceptual framework for merging satellite estimates with station records. Each stage generates data required for the next stage.](../images_for_READMEs/rain_merge_figure2.jpg)
 
 ### Inputs required and in what format 
 
