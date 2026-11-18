@@ -34,7 +34,7 @@ The WVB-IDRA is designed for researchers, planners, and policymakers who need to
 
 The methodology is described in full in:
 
-Asamoah, J., Annor, T., Larbi, I., Limantol, A. M., Abiodun, B., Ansah, S. O., Awuah, A. (in revision). *Integrating Physical Drought Indices and Social Vulnerability for Drought Risk Mapping in the White Volta Basin, Ghana*. Natural Hazards Research.
+Asamoah, J., Annor, T., Larbi, I., Limantol, A. M., Abiodun, B., Ansah, S. O., Awuah, A. (2026). *Integrating Physical Drought Indices and Social Vulnerability for Drought Risk Mapping in the White Volta Basin of Ghana*. Natural Hazards Research. [https://doi.org/10.1016/j.nhres.2026.08.005](https://doi.org/10.1016/j.nhres.2026.08.005)
 
 ## Metric Overview
 
