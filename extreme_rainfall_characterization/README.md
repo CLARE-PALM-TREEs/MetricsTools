@@ -28,6 +28,7 @@ Extreme/heavy/very-heavy daily rainfall (precipitation extremes) and, by downstr
 
 The ETCCDI index framework follows Zhang et al. (2011) and the broader ETCCDI/CLIMDEX core indices definitions; The L-moment methodology follows Hosking (1990) and Hosking & Wallis (1997) for regional frequency analysis, discordancy, and heterogeneity testing. 
 
+A Manuscript on this metric has been published in the Wiley Advances in Meteorology Journal: Ansah et al. (2026), Extreme Rainfall Analysis in the White Volta Basin Using L-Moments and ETCCDI [https://doi.org/10.1155/adme/5542473](https://doi.org/10.1155/adme/5542473)
 
 
 # Metric Overview
@@ -41,7 +42,7 @@ Concretely, the tool: (1) validates gridded/satellite rainfall against station g
 
 ## How has the metric/tool been used?
 
-A Manuscript on this metric is under review in the Wiley Advances in Meteorology Journal 
+A Manuscript on this metric has been published in the Wiley Advances in Meteorology Journal: Ansah et al. (2026), Extreme Rainfall Analysis in the White Volta Basin Using L-Moments and ETCCDI [https://doi.org/10.1155/adme/5542473](https://doi.org/10.1155/adme/5542473)
 
 
 ## How to use the metric code/tool responsibly? Guidance on situations for which it is appropriate to use 
