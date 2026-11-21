@@ -1,7 +1,7 @@
 # Compound heatwave–drought exposure metrics (frequency, maximum duration, severity): Mayo-Louti, Guider, North Cameroon, dry season using AgERA5.
 
 
-Giresse Kuete Ellen 
+Giresse Kuete  
 University of Yaoundé 1;
 Email: giresseturin@yahoo.fr
 
