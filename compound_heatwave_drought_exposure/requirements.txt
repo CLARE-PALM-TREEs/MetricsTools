@@ -1,0 +1,7 @@
+# Python 3.9 or newer
+numpy
+pandas
+matplotlib
+xarray      # reads the cleaned NetCDF files
+netCDF4     # backend for xarray
+# Step 1 (cleaning, optional if you already have the cleaned files) also needs the command-line tools: cdo, unzip, awk, GNU date
