@@ -1,9 +1,8 @@
 # Compound heatwave–drought exposure metrics (frequency, maximum duration, severity): Mayo-Louti, Guider, North Cameroon, dry season using AgERA5.
 
-**PALM-TREEs project**
 
-Giresse Kuete<sup>1\*</sup>, Ellen Dyer<sup>2</sup>, Wilfried Pokam<sup>1</sup>  
-<sup>1</sup>University of Yaoundé 1; <sup>2</sup>University of Oxford  
+Giresse Kuete Ellen 
+University of Yaoundé 1;
 Email: giresseturin@yahoo.fr
 
 ## Introduction
