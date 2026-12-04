@@ -1,0 +1,126 @@
+#install packages
+# Install.packages (SPEI)
+# Install.packages(dplyr)
+library (SPEI)
+library (dplyr)
+
+#read the csv file
+input_path <- "GROOTPAN_SPEI.csv"
+
+#define output file in the same directory
+#output_dir <- dirname(input_path)
+#output_file <- file.path(output_dir, "Tmean_PPT.csv.csv")
+
+#read the data
+data <- read.csv(input_path)
+View (data)
+
+#define the latitude
+latitude <- -24.35
+temp <- data$Tmean
+precip <- data$PPT
+
+# Calculate PET using the Thornthwaite method
+data$PET <- thornthwaite(temp, latitude)
+
+# Calculate the Water Balance (PPT - PET)
+data$WB <- precip -data$PET
+
+# Convert to a ts (time series) for convenience
+data <- ts(data[, -c(1, 2)], end = c(2022, 12), frequency = 12)
+
+# One and 6-months SPEI
+spei1<-spei(data[, "WB"], 1)
+spei_1<-spei(data[, "PPT"], 1)
+spei6 <- spei(data[, "WB"], 6)
+spei_6 <- spei(data[, "PPT"], 6)
+
+par(mfrow = c(2, 1))
+plot(spei1, main = "data, SPEI-1")
+plot(spei_1, "data, SPEI-1")
+plot(spei6, main = "data, SPEI-6")
+plot(spei_6, "data, SPEI-6")
+
+#compute drought intensity
+# Step 4: Define drought intensity, severity, and duration
+monthly_data <- data %>%
+  mutate(drought_intensity = case_when(
+    spei >= 2 ~ "Normal",
+    spei >= 1.5 & spei < 2 ~ "Mild Drought",
+    spei >= 1 & spei < 1.5 ~ "Moderate Drought",
+    spei >= 0 & spei < 1 ~ "Severe Drought",
+    spei < 0 ~ "Extreme Drought"
+  ))
+
+# Calculate drought duration and severity
+drought_events <- monthly_data %>%
+  mutate(drought_event = ifelse(spei < 0, 1, 0)) %>%
+  group_by(drought_event_group = cumsum(c(0, diff(drought_event)) != 0)) %>%
+  summarise(
+    duration = sum(drought_event),
+    severity = sum(abs(spei[spei < 0])),
+    start_date = min(month),
+    end_date = max(month)
+  ) %>%
+  filter(drought_event == 1)
+
+# View results
+print(monthly_data)
+print(drought_events)
+
+# Save results to a new CSV file
+write.csv(monthly_data, "drought_analysis_results.csv", row.names = FALSE)
+write.csv(drought_events, "drought_events_summary.csv", row.names = FALSE)
+
+
+#SPI AANALYSIS
+
+spi_1 <- spi(wichita[, "PRCP"], 1)
+spi_12 <- spi(wichita[, "PRCP"], 12)
+par(mfrow = c(2, 1))
+plot(spi_1, "Wichita, SPI-1")
+plot(spi_12, "Wichita, SPI-12")
+# Time series not starting in January
+plot(spei(ts(wichita[, "BAL"], freq = 12, start = c(1980, 6)), 12))
+# Using a particular reference period (1980-2000) for computing the
+# parameters. This may result in unexpected values (Inf, NaN) if data
+# outside the reference period are way higher or lower than those within
+# the reference period.
+plot(spei(ts(wichita[, "BAL"], freq = 12, start = c(1980, 6)), 12,
+ref.start = c(1980, 1), ref.end = c(2000, 1)
+))
+# Using different kernels
+spei24 <- spei(wichita[, "BAL"], 24)
+spei24_gau <- spei(wichita[, "BAL"], 24,
+kernel = list(type = "gaussian", shift = 0)
+)
+par(mfrow = c(2, 1))
+plot(spei24)
+plot(spei24_gau)
+dev.off()
+
+
+ # SMI ANALYSIS
+SMI_1 <- SMI(wichita[, "PRCP"], 1)
+spi_12 <- spi(wichita[, "PRCP"], 12)
+par(mfrow = c(2, 1))
+plot(SMI_1, "Wichita, SMI-1")
+plot(spi_12, "Wichita, SMI-12")
+# Time series not starting in January
+plot(spei(ts(wichita[, "BAL"], freq = 12, start = c(1980, 6)), 12))
+# Using a particular reference period (1980-2000) for computing the
+# parameters. This may result in unexpected values (Inf, NaN) if data
+# outside the reference period are way higher or lower than those within
+# the reference period.
+plot(spei(ts(wichita[, "BAL"], freq = 12, start = c(1980, 6)), 12,
+ref.start = c(1980, 1), ref.end = c(2000, 1)
+))
+# Using different kernels
+spei24 <- spei(wichita[, "BAL"], 24)
+spei24_gau <- spei(wichita[, "BAL"], 24,
+kernel = list(type = "gaussian", shift = 0)
+)
+par(mfrow = c(2, 1))
+plot(spei24)
+plot(spei24_gau)
+dev.off()
