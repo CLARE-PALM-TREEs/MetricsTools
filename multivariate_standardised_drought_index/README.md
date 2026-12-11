@@ -29,6 +29,7 @@ The MSDI is a standardised index: values are expressed in units of a standard no
 | −1.0 to −1.5      | Moderate dry     |
 | −1.5 to −2.0      | Severe dry       |
 | ≤ −2.0            | Extreme dry      |
+
 Note: The classification itself is **not** done in this notebook. It is applied afterwards to the MSD output.
 
 **Why we applied it:**
