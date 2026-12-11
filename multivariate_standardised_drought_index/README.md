@@ -79,8 +79,8 @@ It also produces maps of the selected distribution and copula at each grid point
   
 **Where it is valid (physical context):**
 – Climates where both rainfall and soil moisture vary meaningfully from month to month, such as humid and sub-humid tropics or monsoon and savanna regions. The method was developed and tested for Central Africa.
-- **Monthly time scale.** The index describes monthly anomalies. It is not designed to describe sub-monthly events directly. The daily and weekly analyses in this repository use the MSDI only to select months.
-- **Surface soil moisture.** `swvl1` represents the top 0–7 cm. It reacts quickly to rainfall and evaporation. The index therefore reflects near-surface (agricultural or flash) conditions, not deep soil water or groundwater.
+- Monthly time scale. The index describes monthly anomalies. It is not designed to describe sub-monthly events directly. The daily and weekly analyses in this repository use the MSDI only to select months.
+- Surface soil moisture. `swvl1` represents the top 0–7 cm. It reacts quickly to rainfall and evaporation. The index therefore reflects near-surface (agricultural or flash) conditions, not deep soil water or groundwater.
 
 **Input datasets (use or avoid):**
 **Suitable:**
