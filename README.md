@@ -12,3 +12,6 @@ The README for each metric/tool details an overview of the metric/tool including
 To learn more about PALM-TREEs, take a look at our project website: https://clareprogramme.org/project/pan-african-and-transdisciplinary-lens-on-the-margins-tackling-the-risks-of-extreme-events-palm-trees
 
 *If you have any questions about the repository please get in touch with Jemma Davie ( jemma.davie@metoffice.gov.uk), Giresse Kuete Gouandjo (giresse.kuete@facsciences-uy1.cm) or Ellen Dyer (ellen.dyer@ouce.ox.ac.uk). We would be grateful to hear about any work or projects using the metrics and tools in this repository.*
+
+![image](https://github.com/CLARE-PALM-TREEs/MetricsTools/blob/main/images_for_READMEs/logos.png)
+
